@@ -11,10 +11,21 @@ android {
         applicationId = "krd.kurdishai"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "6.0"
+        versionCode = 6
+        versionName = "6.0.1"
         // the Kurdish voice runs on phone processors only (keeps the app smaller)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+    }
+
+    // One fixed key, so every new build installs over the old one (settings and chats stay).
+    // Fine for testing; for Google Play, use a private release key kept outside the repository.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("kurdishai-test.keystore")
+            storePassword = "kurdishai"
+            keyAlias = "kurdishai"
+            keyPassword = "kurdishai"
+        }
     }
 
     buildTypes {

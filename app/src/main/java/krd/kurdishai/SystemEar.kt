@@ -37,7 +37,11 @@ class SystemEar(private val ctx: Context) {
             }
             override fun onResults(b: Bundle?) {
                 val t = b?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-                done { it.onHeard(if (t.isNullOrBlank()) null else KurdishText.cleanHeard(t)) }
+                val heard = if (t.isNullOrBlank()) null else KurdishText.cleanHeard(t)
+                // Kurdish was asked, but a whole sentence came back in Latin letters: the phone heard
+                // Kurdish as English. Offer the Kurdish model instead of acting on nonsense.
+                if (heard != null && misheard(lang, heard)) done { it.onError(NO_LANG) }
+                else done { it.onHeard(heard) }
             }
             override fun onError(error: Int) {
                 done {
@@ -97,6 +101,11 @@ class SystemEar(private val ctx: Context) {
     }
 
     companion object {
+        /** A Kurdish request came back as a Latin-letter sentence (four words or more). */
+        fun misheard(lang: String, t: String): Boolean =
+            lang.startsWith("ckb") && t.none { it in '\u0600'..'\u06FF' } &&
+                t.count { it.isLetter() } >= 8 && t.trim().split(Regex("\\s+")).size >= 4
+
         const val NO_LANG = "ناسینەوەی دەنگی ئەم مۆبایلە کوردی ناناسێتەوە."
     }
 }
