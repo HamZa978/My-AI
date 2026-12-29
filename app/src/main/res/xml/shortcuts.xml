@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_mic"
+        android:shortcutId="voice"
+        android:shortcutLongLabel="@string/sc_voice_long"
+        android:shortcutShortLabel="@string/sc_voice">
+        <intent
+            android:action="krd.kurdishai.VOICE"
+            android:targetClass="krd.kurdishai.MainActivity"
+            android:targetPackage="krd.kurdishai" />
+    </shortcut>
+</shortcuts>
