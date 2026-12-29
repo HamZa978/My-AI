@@ -311,7 +311,7 @@ class AgentService : AccessibilityService() {
         }
         val field = if (node.isEditable) node else (rootInActiveWindow?.findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: node)
         val args = Bundle()
-        args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE_ARGUMENT, text)
+        args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
         val ok = field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
         if (!ok) return ActResult("This field does not accept typed text. Try tapping it first, or look_screen.", true)
         if (input.optBoolean("submit", false) && Build.VERSION.SDK_INT >= 30) {
@@ -330,7 +330,7 @@ class AgentService : AccessibilityService() {
             Agent.sleep(300)
         }
         val args = Bundle()
-        args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE_ARGUMENT, text)
+        args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
         return node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
     }
 
